@@ -1,0 +1,16 @@
+{
+  "id": "flame_lizard",
+  "name": "Flame Lizard",
+  "type": "fire",
+  "description": "A fierce fire lizard with powerful flame attacks",
+  "stats": { "speed": 7, "jump": 6, "health": 5, "attack": 5 },
+  "abilities": ["fire_blast"],
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "flame_lizard" },
+    "run": { "frames": 4, "frameTime": 100, "sheet": "flame_lizard" },
+    "jump": { "frames": 2, "frameTime": 200, "sheet": "flame_lizard" },
+    "attack": { "frames": 3, "frameTime": 80, "sheet": "flame_lizard" },
+    "hurt": { "frames": 1, "frameTime": 300, "sheet": "flame_lizard" }
+  },
+  "color": "#FF5722"
+}

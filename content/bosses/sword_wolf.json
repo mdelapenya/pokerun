@@ -1,0 +1,32 @@
+{
+  "id": "sword_wolf",
+  "name": "Sword Wolf",
+  "element": "fairy/steel",
+  "health": 60,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Blade Dance",
+      "attacks": ["slash_barrage", "dash_attack"],
+      "attackDuration": 2500
+    },
+    {
+      "name": "Steel Storm",
+      "attacks": ["slash_barrage", "slash_barrage", "dash_attack"],
+      "attackDuration": 2000
+    },
+    {
+      "name": "Crowned Fury",
+      "attacks": ["slash_barrage", "dash_attack", "summon"],
+      "attackDuration": 3000
+    }
+  ],
+  "vulnerabilityWindow": 1500,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "sword_wolf" },
+    "charge": { "frames": 3, "frameTime": 100, "sheet": "sword_wolf" },
+    "attack": { "frames": 4, "frameTime": 70, "sheet": "sword_wolf" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "sword_wolf" }
+  },
+  "color": "#00BCD4"
+}

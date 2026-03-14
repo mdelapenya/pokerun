@@ -1,0 +1,16 @@
+{
+  "id": "forest_bug",
+  "name": "Forest Bug",
+  "environment": "forest",
+  "stats": { "health": 2, "speed": 2, "damage": 1, "scoreValue": 100 },
+  "behavior": {
+    "type": "patrol",
+    "patrolDistance": 100
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 200, "sheet": "forest_bug" },
+    "walk": { "frames": 4, "frameTime": 120, "sheet": "forest_bug" }
+  },
+  "color": "#8BC34A",
+  "drops": []
+}

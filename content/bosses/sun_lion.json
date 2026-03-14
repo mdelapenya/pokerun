@@ -1,0 +1,32 @@
+{
+  "id": "sun_lion",
+  "name": "Sun Lion",
+  "element": "fire/steel",
+  "health": 55,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Solar Flare",
+      "attacks": ["solar_beam", "dash_attack"],
+      "attackDuration": 2500
+    },
+    {
+      "name": "Corona Burst",
+      "attacks": ["solar_beam", "solar_beam", "dash_attack"],
+      "attackDuration": 2000
+    },
+    {
+      "name": "Supernova",
+      "attacks": ["solar_beam", "dash_attack", "ground_pound"],
+      "attackDuration": 3000
+    }
+  ],
+  "vulnerabilityWindow": 1800,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "sun_lion" },
+    "charge": { "frames": 3, "frameTime": 100, "sheet": "sun_lion" },
+    "attack": { "frames": 4, "frameTime": 80, "sheet": "sun_lion" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "sun_lion" }
+  },
+  "color": "#FF6F00"
+}

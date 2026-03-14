@@ -1,0 +1,16 @@
+{
+  "id": "spark_mouse",
+  "name": "Spark Mouse",
+  "type": "electric",
+  "description": "A quick electric mouse with lightning attacks",
+  "stats": { "speed": 8, "jump": 7, "health": 5, "attack": 3 },
+  "abilities": ["electric_bolt"],
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "spark_mouse" },
+    "run": { "frames": 4, "frameTime": 100, "sheet": "spark_mouse" },
+    "jump": { "frames": 2, "frameTime": 200, "sheet": "spark_mouse" },
+    "attack": { "frames": 3, "frameTime": 80, "sheet": "spark_mouse" },
+    "hurt": { "frames": 1, "frameTime": 300, "sheet": "spark_mouse" }
+  },
+  "color": "#FFD700"
+}

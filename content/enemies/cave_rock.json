@@ -1,0 +1,16 @@
+{
+  "id": "cave_rock",
+  "name": "Cave Rock",
+  "environment": "cave",
+  "stats": { "health": 5, "speed": 0, "damage": 2, "scoreValue": 200 },
+  "behavior": {
+    "type": "stationary",
+    "shootInterval": 2.5
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 300, "sheet": "cave_rock" },
+    "attack": { "frames": 3, "frameTime": 100, "sheet": "cave_rock" }
+  },
+  "color": "#757575",
+  "drops": []
+}

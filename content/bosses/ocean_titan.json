@@ -1,0 +1,27 @@
+{
+  "id": "ocean_titan",
+  "name": "Ocean Titan",
+  "element": "water",
+  "health": 50,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Rising Tide",
+      "attacks": ["tidal_wave", "whirlpool"],
+      "attackDuration": 3000
+    },
+    {
+      "name": "Abyssal Fury",
+      "attacks": ["tidal_wave", "tidal_wave", "whirlpool"],
+      "attackDuration": 2500
+    }
+  ],
+  "vulnerabilityWindow": 2200,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "ocean_titan" },
+    "charge": { "frames": 3, "frameTime": 120, "sheet": "ocean_titan" },
+    "attack": { "frames": 4, "frameTime": 100, "sheet": "ocean_titan" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "ocean_titan" }
+  },
+  "color": "#1565C0"
+}

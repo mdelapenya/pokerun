@@ -1,0 +1,12 @@
+{
+  "name": "pokerun",
+  "version": "1.0.0",
+  "description": "A retro 2D side-scrolling platform game with Pokémon-inspired monsters",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js 3000"
+  },
+  "keywords": ["game", "platformer", "pixel-art", "retro"],
+  "license": "MIT"
+}

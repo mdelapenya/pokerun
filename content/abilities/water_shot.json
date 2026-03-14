@@ -1,0 +1,8 @@
+{
+  "id": "water_shot",
+  "name": "Water Shot",
+  "type": "projectile",
+  "element": "water",
+  "projectile": { "speed": 10, "damage": 2, "size": 10, "lifetime": 700, "sprite": "water_shot", "color": "#2196F3" },
+  "cooldown": 350
+}

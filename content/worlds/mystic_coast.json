@@ -1,0 +1,12 @@
+{
+  "id": "mystic_coast",
+  "name": "Mystic Coast",
+  "region": "Johto",
+  "theme": "water",
+  "levels": ["mystic_coast_1", "mystic_coast_2", "mystic_coast_3"],
+  "boss": "storm_dragon",
+  "enemies": ["water_fish", "water_jelly"],
+  "background": "bg_coast",
+  "tileSet": "tiles_water",
+  "color": "#0288D1"
+}

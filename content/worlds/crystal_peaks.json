@@ -1,0 +1,12 @@
+{
+  "id": "crystal_peaks",
+  "name": "Crystal Peaks",
+  "region": "Sinnoh",
+  "theme": "mountain",
+  "levels": ["crystal_peaks_1", "crystal_peaks_2", "crystal_peaks_3"],
+  "boss": "time_wyrm",
+  "enemies": ["mountain_goat", "cave_bat"],
+  "background": "bg_mountain",
+  "tileSet": "tiles_mountain",
+  "color": "#5C6BC0"
+}

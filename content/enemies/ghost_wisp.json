@@ -1,0 +1,18 @@
+{
+  "id": "ghost_wisp",
+  "name": "Ghost Wisp",
+  "environment": "ghost",
+  "stats": { "health": 2, "speed": 3, "damage": 1, "scoreValue": 175 },
+  "behavior": {
+    "type": "fly",
+    "patrolDistance": 150,
+    "amplitude": 45,
+    "frequency": 1.8
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 200, "sheet": "ghost_wisp" },
+    "fly": { "frames": 4, "frameTime": 120, "sheet": "ghost_wisp" }
+  },
+  "color": "#CE93D8",
+  "drops": []
+}

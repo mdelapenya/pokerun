@@ -1,0 +1,17 @@
+{
+  "id": "mountain_goat",
+  "name": "Mountain Goat",
+  "environment": "mountain",
+  "stats": { "health": 4, "speed": 3, "damage": 2, "scoreValue": 200 },
+  "behavior": {
+    "type": "chase",
+    "chaseRange": 180,
+    "patrolDistance": 100
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 200, "sheet": "mountain_goat" },
+    "walk": { "frames": 4, "frameTime": 100, "sheet": "mountain_goat" }
+  },
+  "color": "#9E9E9E",
+  "drops": []
+}

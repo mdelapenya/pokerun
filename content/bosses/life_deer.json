@@ -1,0 +1,27 @@
+{
+  "id": "life_deer",
+  "name": "Life Deer",
+  "element": "fairy",
+  "health": 45,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Radiant Grace",
+      "attacks": ["fairy_barrage", "heal_phase"],
+      "attackDuration": 2500
+    },
+    {
+      "name": "Luminous Wrath",
+      "attacks": ["fairy_barrage", "fairy_barrage", "heal_phase"],
+      "attackDuration": 2000
+    }
+  ],
+  "vulnerabilityWindow": 2200,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "life_deer" },
+    "charge": { "frames": 3, "frameTime": 120, "sheet": "life_deer" },
+    "attack": { "frames": 4, "frameTime": 100, "sheet": "life_deer" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "life_deer" }
+  },
+  "color": "#E91E63"
+}

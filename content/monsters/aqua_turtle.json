@@ -1,0 +1,16 @@
+{
+  "id": "aqua_turtle",
+  "name": "Aqua Turtle",
+  "type": "water",
+  "description": "A balanced water turtle with ranged attacks",
+  "stats": { "speed": 6, "jump": 6, "health": 7, "attack": 3 },
+  "abilities": ["water_shot"],
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "aqua_turtle" },
+    "run": { "frames": 4, "frameTime": 110, "sheet": "aqua_turtle" },
+    "jump": { "frames": 2, "frameTime": 200, "sheet": "aqua_turtle" },
+    "attack": { "frames": 3, "frameTime": 90, "sheet": "aqua_turtle" },
+    "hurt": { "frames": 1, "frameTime": 300, "sheet": "aqua_turtle" }
+  },
+  "color": "#2196F3"
+}

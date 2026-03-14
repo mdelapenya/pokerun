@@ -1,0 +1,12 @@
+{
+  "id": "solar_volcano",
+  "name": "Solar Volcano",
+  "region": "Alola",
+  "theme": "lava",
+  "levels": ["solar_volcano_1", "solar_volcano_2", "solar_volcano_3"],
+  "boss": "sun_lion",
+  "enemies": ["lava_snake", "cave_bat"],
+  "background": "bg_lava",
+  "tileSet": "tiles_lava",
+  "color": "#BF360C"
+}

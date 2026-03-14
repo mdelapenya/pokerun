@@ -1,0 +1,18 @@
+{
+  "id": "water_jelly",
+  "name": "Water Jelly",
+  "environment": "water",
+  "stats": { "health": 3, "speed": 2, "damage": 1, "scoreValue": 150 },
+  "behavior": {
+    "type": "fly",
+    "patrolDistance": 100,
+    "amplitude": 30,
+    "frequency": 1.2
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 250, "sheet": "water_jelly" },
+    "fly": { "frames": 4, "frameTime": 150, "sheet": "water_jelly" }
+  },
+  "color": "#E040FB",
+  "drops": []
+}

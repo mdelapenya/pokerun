@@ -1,0 +1,16 @@
+{
+  "id": "water_fish",
+  "name": "Water Fish",
+  "environment": "water",
+  "stats": { "health": 2, "speed": 3, "damage": 1, "scoreValue": 100 },
+  "behavior": {
+    "type": "patrol",
+    "patrolDistance": 120
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 200, "sheet": "water_fish" },
+    "walk": { "frames": 4, "frameTime": 110, "sheet": "water_fish" }
+  },
+  "color": "#03A9F4",
+  "drops": []
+}

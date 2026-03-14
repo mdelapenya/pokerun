@@ -1,0 +1,17 @@
+{
+  "id": "ice_wolf",
+  "name": "Ice Wolf",
+  "environment": "ice",
+  "stats": { "health": 4, "speed": 4, "damage": 2, "scoreValue": 250 },
+  "behavior": {
+    "type": "chase",
+    "chaseRange": 220,
+    "patrolDistance": 130
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 200, "sheet": "ice_wolf" },
+    "walk": { "frames": 4, "frameTime": 90, "sheet": "ice_wolf" }
+  },
+  "color": "#B3E5FC",
+  "drops": []
+}

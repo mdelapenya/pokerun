@@ -1,0 +1,18 @@
+{
+  "id": "cave_bat",
+  "name": "Cave Bat",
+  "environment": "cave",
+  "stats": { "health": 2, "speed": 4, "damage": 1, "scoreValue": 150 },
+  "behavior": {
+    "type": "fly",
+    "patrolDistance": 160,
+    "amplitude": 50,
+    "frequency": 2.5
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 150, "sheet": "cave_bat" },
+    "fly": { "frames": 4, "frameTime": 80, "sheet": "cave_bat" }
+  },
+  "color": "#512DA8",
+  "drops": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "dark_dragon",
+  "name": "Dark Dragon",
+  "element": "electric/dragon",
+  "health": 50,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Shadow Surge",
+      "attacks": ["lightning_barrage", "ground_pound"],
+      "attackDuration": 2500
+    },
+    {
+      "name": "Dark Overload",
+      "attacks": ["lightning_barrage", "lightning_barrage", "ground_pound"],
+      "attackDuration": 2000
+    }
+  ],
+  "vulnerabilityWindow": 2000,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "dark_dragon" },
+    "charge": { "frames": 3, "frameTime": 100, "sheet": "dark_dragon" },
+    "attack": { "frames": 4, "frameTime": 80, "sheet": "dark_dragon" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "dark_dragon" }
+  },
+  "color": "#212121"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "time_wyrm",
+  "name": "Time Wyrm",
+  "element": "steel/dragon",
+  "health": 55,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Temporal Shift",
+      "attacks": ["time_beam", "dash_attack"],
+      "attackDuration": 2500
+    },
+    {
+      "name": "Chrono Storm",
+      "attacks": ["time_beam", "time_beam", "dash_attack"],
+      "attackDuration": 2000
+    },
+    {
+      "name": "Time Collapse",
+      "attacks": ["time_beam", "dash_attack", "summon"],
+      "attackDuration": 3000
+    }
+  ],
+  "vulnerabilityWindow": 1800,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "time_wyrm" },
+    "charge": { "frames": 3, "frameTime": 100, "sheet": "time_wyrm" },
+    "attack": { "frames": 4, "frameTime": 80, "sheet": "time_wyrm" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "time_wyrm" }
+  },
+  "color": "#3F51B5"
+}

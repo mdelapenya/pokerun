@@ -1,0 +1,12 @@
+{
+  "id": "greenleaf_forest",
+  "name": "Greenleaf Forest",
+  "region": "Kanto",
+  "theme": "forest",
+  "levels": ["greenleaf_forest_1", "greenleaf_forest_2", "greenleaf_forest_3"],
+  "boss": "thunder_phoenix",
+  "enemies": ["forest_bug", "forest_bird"],
+  "background": "bg_forest",
+  "tileSet": "tiles_forest",
+  "color": "#2E7D32"
+}

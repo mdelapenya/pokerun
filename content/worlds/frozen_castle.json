@@ -1,0 +1,12 @@
+{
+  "id": "frozen_castle",
+  "name": "Frozen Castle",
+  "region": "Galar",
+  "theme": "ice",
+  "levels": ["frozen_castle_1", "frozen_castle_2", "frozen_castle_3"],
+  "boss": "sword_wolf",
+  "enemies": ["ice_wolf", "cave_rock"],
+  "background": "bg_ice",
+  "tileSet": "tiles_ice",
+  "color": "#E0F7FA"
+}

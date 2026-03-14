@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéRun - Monster Platformer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: monospace;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            border: 3px solid #333;
+            border-radius: 4px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+        #game-canvas {
+            display: block;
+            width: 800px;
+            height: 600px;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+        #loading-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #FFD700;
+            font-size: 24px;
+            z-index: 10;
+        }
+        #loading-bar-container {
+            width: 400px;
+            height: 20px;
+            border: 2px solid #FFD700;
+            margin-top: 20px;
+            border-radius: 2px;
+        }
+        #loading-bar {
+            width: 0%;
+            height: 100%;
+            background: #FFD700;
+            transition: width 0.2s;
+        }
+        #loading-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+        .controls-info {
+            color: #666;
+            font-size: 12px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas" width="400" height="300"></canvas>
+        <div id="loading-screen">
+            <div>⚡ PokéRun ⚡</div>
+            <div id="loading-bar-container">
+                <div id="loading-bar"></div>
+            </div>
+            <div id="loading-text">Generating assets...</div>
+        </div>
+    </div>
+    <div class="controls-info">
+        Arrow Keys / WASD: Move &amp; Jump | Z: Attack | X: Jump | P: Pause | M: Mute | Enter: Select
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

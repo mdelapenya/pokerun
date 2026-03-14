@@ -1,0 +1,12 @@
+{
+  "id": "radiant_grove",
+  "name": "Radiant Grove",
+  "region": "Kalos",
+  "theme": "fairy",
+  "levels": ["radiant_grove_1", "radiant_grove_2", "radiant_grove_3"],
+  "boss": "life_deer",
+  "enemies": ["forest_bug", "forest_bird"],
+  "background": "bg_fairy",
+  "tileSet": "tiles_fairy",
+  "color": "#F48FB1"
+}

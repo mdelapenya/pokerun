@@ -1,0 +1,27 @@
+{
+  "id": "storm_dragon",
+  "name": "Storm Dragon",
+  "element": "water/flying",
+  "health": 45,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Gale Force",
+      "attacks": ["wind_blast", "dive_attack"],
+      "attackDuration": 2500
+    },
+    {
+      "name": "Tempest Wrath",
+      "attacks": ["wind_blast", "wind_blast", "dive_attack"],
+      "attackDuration": 2000
+    }
+  ],
+  "vulnerabilityWindow": 2000,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "storm_dragon" },
+    "charge": { "frames": 3, "frameTime": 100, "sheet": "storm_dragon" },
+    "attack": { "frames": 4, "frameTime": 80, "sheet": "storm_dragon" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "storm_dragon" }
+  },
+  "color": "#B0BEC5"
+}

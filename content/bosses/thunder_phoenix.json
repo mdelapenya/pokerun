@@ -1,0 +1,27 @@
+{
+  "id": "thunder_phoenix",
+  "name": "Thunder Phoenix",
+  "element": "electric",
+  "health": 40,
+  "size": 64,
+  "phases": [
+    {
+      "name": "Storm Fury",
+      "attacks": ["lightning_barrage", "dash_attack"],
+      "attackDuration": 2500
+    },
+    {
+      "name": "Thunder Rage",
+      "attacks": ["lightning_barrage", "lightning_barrage", "dash_attack"],
+      "attackDuration": 2000
+    }
+  ],
+  "vulnerabilityWindow": 2000,
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "thunder_phoenix" },
+    "charge": { "frames": 3, "frameTime": 100, "sheet": "thunder_phoenix" },
+    "attack": { "frames": 4, "frameTime": 80, "sheet": "thunder_phoenix" },
+    "vulnerable": { "frames": 2, "frameTime": 200, "sheet": "thunder_phoenix" }
+  },
+  "color": "#FFD600"
+}

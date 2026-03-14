@@ -1,0 +1,12 @@
+{
+  "id": "shadow_ruins",
+  "name": "Shadow Ruins",
+  "region": "Unova",
+  "theme": "ruins",
+  "levels": ["shadow_ruins_1", "shadow_ruins_2", "shadow_ruins_3"],
+  "boss": "dark_dragon",
+  "enemies": ["ghost_wisp", "cave_rock"],
+  "background": "bg_ruins",
+  "tileSet": "tiles_ruins",
+  "color": "#37474F"
+}

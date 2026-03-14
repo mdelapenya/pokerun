@@ -1,0 +1,8 @@
+{
+  "id": "vine_whip",
+  "name": "Vine Whip",
+  "type": "melee",
+  "element": "plant",
+  "melee": { "range": 48, "damage": 3, "duration": 200, "sprite": "vine_whip", "color": "#4CAF50" },
+  "cooldown": 400
+}

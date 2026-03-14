@@ -1,0 +1,18 @@
+{
+  "id": "forest_bird",
+  "name": "Forest Bird",
+  "environment": "forest",
+  "stats": { "health": 2, "speed": 3, "damage": 1, "scoreValue": 150 },
+  "behavior": {
+    "type": "fly",
+    "patrolDistance": 140,
+    "amplitude": 35,
+    "frequency": 1.5
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 200, "sheet": "forest_bird" },
+    "fly": { "frames": 4, "frameTime": 100, "sheet": "forest_bird" }
+  },
+  "color": "#795548",
+  "drops": []
+}

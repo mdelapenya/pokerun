@@ -1,0 +1,8 @@
+{
+  "id": "electric_bolt",
+  "name": "Electric Bolt",
+  "type": "projectile",
+  "element": "electric",
+  "projectile": { "speed": 12, "damage": 2, "size": 12, "lifetime": 600, "sprite": "electric_bolt", "color": "#FFD700" },
+  "cooldown": 300
+}

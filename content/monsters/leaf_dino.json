@@ -1,0 +1,16 @@
+{
+  "id": "leaf_dino",
+  "name": "Leaf Dino",
+  "type": "plant",
+  "description": "A sturdy plant dinosaur with vine attacks",
+  "stats": { "speed": 5, "jump": 5, "health": 8, "attack": 4 },
+  "abilities": ["vine_whip"],
+  "sprites": {
+    "idle": { "frames": 4, "frameTime": 150, "sheet": "leaf_dino" },
+    "run": { "frames": 4, "frameTime": 120, "sheet": "leaf_dino" },
+    "jump": { "frames": 2, "frameTime": 200, "sheet": "leaf_dino" },
+    "attack": { "frames": 3, "frameTime": 100, "sheet": "leaf_dino" },
+    "hurt": { "frames": 1, "frameTime": 300, "sheet": "leaf_dino" }
+  },
+  "color": "#4CAF50"
+}

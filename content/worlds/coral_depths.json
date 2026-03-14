@@ -1,0 +1,12 @@
+{
+  "id": "coral_depths",
+  "name": "Coral Depths",
+  "region": "Hoenn",
+  "theme": "ocean",
+  "levels": ["coral_depths_1", "coral_depths_2", "coral_depths_3"],
+  "boss": "ocean_titan",
+  "enemies": ["water_fish", "water_jelly"],
+  "background": "bg_ocean",
+  "tileSet": "tiles_ocean",
+  "color": "#01579B"
+}

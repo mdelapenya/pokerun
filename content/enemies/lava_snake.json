@@ -1,0 +1,16 @@
+{
+  "id": "lava_snake",
+  "name": "Lava Snake",
+  "environment": "lava",
+  "stats": { "health": 3, "speed": 2, "damage": 2, "scoreValue": 175 },
+  "behavior": {
+    "type": "patrol",
+    "patrolDistance": 90
+  },
+  "sprites": {
+    "idle": { "frames": 2, "frameTime": 200, "sheet": "lava_snake" },
+    "walk": { "frames": 4, "frameTime": 120, "sheet": "lava_snake" }
+  },
+  "color": "#FF6F00",
+  "drops": []
+}
