@@ -35,35 +35,66 @@ export default class UI {
      * @param {number} data.score
      * @param {string} data.worldName
      */
-    drawHUD(renderer, { health, maxHealth, score, coins, worldName }) {
-        // Hearts
-        const heartSize = 8;
-        const heartSpacing = 10;
+    drawHUD(renderer, { health, maxHealth, score, coins, lives, worldName }) {
         const startX = 4;
         const startY = 4;
+        const ctx = renderer.ctx;
 
+        // Hearts (pixel art heart shape)
+        const heartSpacing = 11;
         for (let i = 0; i < maxHealth; i++) {
             const x = startX + i * heartSpacing;
             const filled = i < health;
-            const color = filled ? '#ff3333' : '#444444';
+            const flash = filled && this.healthFlash > 0 && Math.floor(this.healthFlash * 4) % 2 === 0;
 
-            // Flash hearts red/white on damage
-            const drawColor =
-                filled && this.healthFlash > 0 && Math.floor(this.healthFlash * 4) % 2 === 0
-                    ? '#ffffff'
-                    : color;
-
-            renderer.drawScreenRect(x, startY, heartSize, heartSize, drawColor);
-            // Heart inner highlight
             if (filled) {
-                renderer.drawScreenRect(x + 1, startY + 1, 2, 2, '#ff8888');
+                const c = flash ? '#ffffff' : '#ff3333';
+                const h = flash ? '#ffaaaa' : '#ff8888';
+                // Heart shape: two bumps on top, pointed bottom
+                ctx.fillStyle = c;
+                ctx.fillRect(x + 1, startY, 2, 1);     // left bump
+                ctx.fillRect(x + 5, startY, 2, 1);     // right bump
+                ctx.fillRect(x, startY + 1, 4, 1);     // left top
+                ctx.fillRect(x + 4, startY + 1, 4, 1); // right top
+                ctx.fillRect(x, startY + 2, 8, 1);     // full width
+                ctx.fillRect(x + 1, startY + 3, 6, 1); // narrowing
+                ctx.fillRect(x + 2, startY + 4, 4, 1);
+                ctx.fillRect(x + 3, startY + 5, 2, 1); // point
+                // Highlight
+                ctx.fillStyle = h;
+                ctx.fillRect(x + 1, startY + 1, 2, 1);
+                ctx.fillRect(x + 1, startY + 2, 1, 1);
+            } else {
+                // Empty heart outline
+                ctx.fillStyle = '#444444';
+                ctx.fillRect(x + 1, startY, 2, 1);
+                ctx.fillRect(x + 5, startY, 2, 1);
+                ctx.fillRect(x, startY + 1, 1, 1);
+                ctx.fillRect(x + 3, startY + 1, 2, 1);
+                ctx.fillRect(x + 7, startY + 1, 1, 1);
+                ctx.fillRect(x, startY + 2, 1, 1);
+                ctx.fillRect(x + 7, startY + 2, 1, 1);
+                ctx.fillRect(x + 1, startY + 3, 1, 1);
+                ctx.fillRect(x + 6, startY + 3, 1, 1);
+                ctx.fillRect(x + 2, startY + 4, 1, 1);
+                ctx.fillRect(x + 5, startY + 4, 1, 1);
+                ctx.fillRect(x + 3, startY + 5, 2, 1);
             }
         }
 
-        // Coins
-        renderer.drawScreenRect(startX + maxHealth * heartSpacing + 4, startY, 8, 8, '#FFD700');
-        renderer.drawScreenRect(startX + maxHealth * heartSpacing + 6, startY + 2, 3, 3, '#FFF8C1');
-        renderer.drawText(`x${coins || 0}`, startX + maxHealth * heartSpacing + 14, startY, '#FFD700', 7, 'left');
+        // Lives (next to hearts)
+        const livesX = startX + maxHealth * heartSpacing + 4;
+        ctx.fillStyle = '#FFD700';
+        // Small player icon
+        ctx.fillRect(livesX, startY + 1, 5, 5);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(livesX + 3, startY + 2, 1, 1);
+        renderer.drawText(`x${lives || 0}`, livesX + 7, startY, '#FFD700', 7, 'left');
+
+        // Coin with sprite
+        const coinX = livesX + 28;
+        this._drawCoinIcon(ctx, coinX, startY);
+        renderer.drawText(`x${coins || 0}`, coinX + 10, startY, '#FFD700', 7, 'left');
 
         // Score
         renderer.drawText(`${score}`, INTERNAL_WIDTH - 4, 4, '#ffffff', 8, 'right');
@@ -152,11 +183,17 @@ export default class UI {
      * @param {Renderer} renderer
      * @param {number} score
      */
-    drawGameOverScreen(renderer, score) {
+    drawGameOverScreen(renderer, score, lives) {
         renderer.drawScreenRect(0, 0, INTERNAL_WIDTH, INTERNAL_HEIGHT, 'rgba(0,0,0,0.8)');
-        renderer.drawText('GAME OVER', INTERNAL_WIDTH / 2, 100, '#ff3333', 14, 'center');
-        renderer.drawText(`Score: ${score}`, INTERNAL_WIDTH / 2, 130, '#ffffff', 8, 'center');
-        renderer.drawText('Press ENTER to retry', INTERNAL_WIDTH / 2, 170, '#888888', 7, 'center');
+        renderer.drawText('GAME OVER', INTERNAL_WIDTH / 2, 90, '#ff3333', 14, 'center');
+        renderer.drawText(`Score: ${score}`, INTERNAL_WIDTH / 2, 120, '#ffffff', 8, 'center');
+        if (lives !== undefined && lives > 0) {
+            renderer.drawText(`Lives remaining: ${lives}`, INTERNAL_WIDTH / 2, 140, '#FFD700', 7, 'center');
+            renderer.drawText('Press ENTER to retry', INTERNAL_WIDTH / 2, 170, '#888888', 7, 'center');
+        } else {
+            renderer.drawText('No lives remaining!', INTERNAL_WIDTH / 2, 140, '#ff6666', 7, 'center');
+            renderer.drawText('Press ENTER to start over', INTERNAL_WIDTH / 2, 170, '#888888', 7, 'center');
+        }
     }
 
     /**
@@ -330,5 +367,32 @@ export default class UI {
         }
         if (line) lines.push(line);
         return lines;
+    }
+
+    /**
+     * Draw a pixel-art coin icon at screen coords.
+     */
+    _drawCoinIcon(ctx, x, y) {
+        // Outer circle
+        ctx.fillStyle = '#FFD700';
+        ctx.fillRect(x + 2, y, 4, 1);
+        ctx.fillRect(x + 1, y + 1, 6, 1);
+        ctx.fillRect(x, y + 2, 8, 1);
+        ctx.fillRect(x, y + 3, 8, 1);
+        ctx.fillRect(x, y + 4, 8, 1);
+        ctx.fillRect(x + 1, y + 5, 6, 1);
+        ctx.fillRect(x + 2, y + 6, 4, 1);
+        // Highlight
+        ctx.fillStyle = '#FFF176';
+        ctx.fillRect(x + 2, y + 1, 2, 1);
+        ctx.fillRect(x + 1, y + 2, 2, 1);
+        ctx.fillRect(x + 1, y + 3, 1, 1);
+        // Dollar sign
+        ctx.fillStyle = '#C8A600';
+        ctx.fillRect(x + 3, y + 1, 2, 1);
+        ctx.fillRect(x + 2, y + 2, 1, 1);
+        ctx.fillRect(x + 3, y + 3, 2, 1);
+        ctx.fillRect(x + 5, y + 4, 1, 1);
+        ctx.fillRect(x + 3, y + 5, 2, 1);
     }
 }

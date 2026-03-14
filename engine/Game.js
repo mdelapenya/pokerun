@@ -58,6 +58,7 @@ export default class Game {
         // Game data
         this.score = 0;
         this.coins = 0;
+        this.lives = 3;
         this.currentLevel = null;
         this.currentWorldName = '';
 
@@ -398,7 +399,7 @@ export default class Game {
 
             case GameState.GAME_OVER:
                 this._drawPlaying();
-                this.ui.drawGameOverScreen(this.renderer, this.score);
+                this.ui.drawGameOverScreen(this.renderer, this.score, this.lives - 1);
                 break;
 
             case GameState.VICTORY:
@@ -505,6 +506,7 @@ export default class Game {
                 maxHealth: this.player.maxHealth,
                 score: this.score,
                 coins: this.coins || 0,
+                lives: this.lives || 0,
                 worldName: this.currentWorldName,
             });
         }

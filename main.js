@@ -94,6 +94,7 @@ async function init() {
                     worldsUnlocked,
                     score: game.score,
                     coins: game.coins,
+                    lives: game.lives,
                 };
                 localStorage.setItem('pokerun_save', JSON.stringify(save));
             } catch (e) { /* ignore */ }
@@ -281,16 +282,65 @@ async function init() {
                         g.collectibles.push({
                             x: col.x * level.tileSize,
                             y: col.y * level.tileSize,
-                            width: 16,
-                            height: 16,
+                            width: 12,
+                            height: 12,
                             type: col.type || 'coin',
                             active: true,
+                            _bobTimer: Math.random() * 6.28, // random phase
                             draw(renderer) {
                                 if (!this.active) return;
-                                const color = this.type === 'coin' ? '#FFD700' : '#FF4081';
-                                renderer.drawRect(this.x, this.y, this.width, this.height, color);
-                                // Shine effect
-                                renderer.drawRect(this.x + 4, this.y + 2, 3, 3, '#FFFFFF');
+                                this._bobTimer += 0.08;
+                                const bob = Math.sin(this._bobTimer) * 2;
+                                const ctx = renderer.ctx;
+                                const sx = Math.round(this.x - renderer.cameraX);
+                                const sy = Math.round(this.y - renderer.cameraY + bob);
+
+                                if (this.type === 'coin') {
+                                    // Spinning coin sprite
+                                    const frame = Math.floor(this._bobTimer * 2) % 4;
+                                    const w = [12, 8, 4, 8][frame]; // width changes for spin effect
+                                    const ox = (12 - w) / 2;
+                                    // Outer
+                                    ctx.fillStyle = '#FFD700';
+                                    ctx.fillRect(sx + ox + 1, sy, w - 2, 1);
+                                    ctx.fillRect(sx + ox, sy + 1, w, 1);
+                                    for (let r = 2; r < 10; r++) ctx.fillRect(sx + ox, sy + r, w, 1);
+                                    ctx.fillRect(sx + ox, sy + 10, w, 1);
+                                    ctx.fillRect(sx + ox + 1, sy + 11, w - 2, 1);
+                                    // Highlight
+                                    ctx.fillStyle = '#FFF176';
+                                    ctx.fillRect(sx + ox + 1, sy + 2, Math.max(1, w / 3), 2);
+                                    // Symbol
+                                    if (w >= 8) {
+                                        ctx.fillStyle = '#C8A600';
+                                        ctx.fillRect(sx + ox + w / 2 - 1, sy + 3, 2, 1);
+                                        ctx.fillRect(sx + ox + w / 2 - 2, sy + 4, 1, 1);
+                                        ctx.fillRect(sx + ox + w / 2 - 1, sy + 5, 2, 1);
+                                        ctx.fillRect(sx + ox + w / 2, sy + 6, 1, 1);
+                                        ctx.fillRect(sx + ox + w / 2 - 1, sy + 7, 2, 1);
+                                    }
+                                    // Sparkle
+                                    if (Math.floor(this._bobTimer * 3) % 5 === 0) {
+                                        ctx.fillStyle = '#FFFFFF';
+                                        ctx.fillRect(sx + ox - 2, sy - 1, 2, 2);
+                                    }
+                                } else {
+                                    // Health pickup - heart shape
+                                    ctx.fillStyle = '#FF4081';
+                                    ctx.fillRect(sx + 1, sy, 4, 1);
+                                    ctx.fillRect(sx + 7, sy, 4, 1);
+                                    ctx.fillRect(sx, sy + 1, 6, 1);
+                                    ctx.fillRect(sx + 6, sy + 1, 6, 1);
+                                    for (let r = 2; r < 6; r++) ctx.fillRect(sx, sy + r, 12, 1);
+                                    ctx.fillRect(sx + 1, sy + 6, 10, 1);
+                                    ctx.fillRect(sx + 2, sy + 7, 8, 1);
+                                    ctx.fillRect(sx + 3, sy + 8, 6, 1);
+                                    ctx.fillRect(sx + 4, sy + 9, 4, 1);
+                                    ctx.fillRect(sx + 5, sy + 10, 2, 1);
+                                    // Highlight
+                                    ctx.fillStyle = '#FF80AB';
+                                    ctx.fillRect(sx + 2, sy + 1, 2, 2);
+                                }
                             }
                         });
                     }
@@ -356,6 +406,11 @@ async function init() {
                         g.coins = (g.coins || 0) + 1;
                         g.addScore(100);
                         g.audio.play('collect');
+                        // Extra life every 100 coins
+                        if (g.coins % 100 === 0) {
+                            g.lives++;
+                            g.audio.play('victory');
+                        }
                     } else if (col.type === 'health') {
                         g.player.heal(1);
                         g.audio.play('collect');
@@ -648,15 +703,30 @@ async function init() {
         // ── State Change Handler ──
         game.onStateChange = (newState, oldState) => {
             if (newState === GameState.PLAYING && oldState === GameState.GAME_OVER) {
-                // Restart current level
-                loadCurrentLevel(game);
+                // Lose a life
+                game.lives--;
+                if (game.lives >= 0) {
+                    // Restart current level
+                    loadCurrentLevel(game);
+                } else {
+                    // No lives left - full reset
+                    localStorage.removeItem('pokerun_save');
+                    selectedCharacterIndex = 0;
+                    selectedWorldIndex = 0;
+                    currentLevelIndex = 0;
+                    selectedMonsterId = null;
+                    worldsUnlocked = 1;
+                    game.score = 0;
+                    game.coins = 0;
+                    game.lives = 3;
+                    game.setState(GameState.MENU);
+                }
             }
             if (newState === GameState.WORLD_MAP && oldState === GameState.VICTORY) {
                 // After beating a world, advance to the next unlocked world
                 if (selectedWorldIndex < worldsUnlocked - 1) {
                     selectedWorldIndex = Math.min(selectedWorldIndex + 1, worldsUnlocked - 1);
                 }
-                // Consume confirm so it doesn't immediately start the next world
                 game.input.consume('confirm');
                 game.input.consume('jump');
             }
@@ -666,10 +736,11 @@ async function init() {
         updateLoading(100, 'Starting game!');
         setTimeout(() => {
             loadingScreen.style.display = 'none';
-            // Restore score/coins from save
+            // Restore from save
             if (savedGame) {
                 game.score = savedGame.score || 0;
                 game.coins = savedGame.coins || 0;
+                game.lives = savedGame.lives !== undefined ? savedGame.lives : 3;
             }
             game.start();
         }, 500);
